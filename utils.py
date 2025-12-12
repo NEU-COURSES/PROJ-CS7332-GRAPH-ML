@@ -326,6 +326,7 @@ def get_edge_type_names(dataset):
         'DBLP': ['PA', 'AP', 'PC', 'CP', 'I'],      # Assumed: Paper-Author, Author-Paper, Paper-Conf, Conf-Paper, Identity
         'ACM': ['PA', 'AP', 'PS', 'SP', 'I'],       # Confirmed: Paper-Author, Author-Paper, Paper-Subject, Subject-Paper, Identity
         'IMDB': ['MD', 'DM', 'MA', 'AM', 'I'],      # Assumed: Movie-Director, Director-Movie, Movie-Actor, Actor-Movie, Identity
+        'FREEBASE_BOOK': ['BP', 'PB', 'BO', 'OB', 'I'],      # BOOK-PEOPLE, PEOPLE-BOOK, BOOK-ORG, ORG-BOOK, Identity
     }
     return edge_type_names.get(dataset, None)
 
@@ -788,7 +789,8 @@ def print_top_metapaths(attn_data, dataset, top_k=3, connected_only=True, use_ef
     predefined = {
         'DBLP': 'APCPA, APA',
         'ACM': 'PAP, PSP',
-        'IMDB': 'MAM, MDM'
+        'IMDB': 'MAM, MDM',
+        'FREEBASE_BOOK': 'BPB, BOB'
     }
     print(f"\nPredefined meta-paths: {predefined.get(dataset, 'N/A')}")
 
