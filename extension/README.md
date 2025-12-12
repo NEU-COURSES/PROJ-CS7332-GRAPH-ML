@@ -6,10 +6,58 @@ A BOOK-centric subgraph extracted from HGB Freebase for GTN evaluation. Trimmed 
 
 ```bash
 # Convert from HGB format (requires hgb_temp/NC/data/Freebase)
-python convert_freebase_book_v3.py
+python convert_freebase_book.py
 
 # Train GTN
 python ../main.py --model GTN --dataset FREEBASE_BOOK --data_path ../data --epoch 100 --num_layers 2 --num_channels 2 --lr 0.01
+```
+
+## Processing Pipeline
+
+```
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                        HGB Freebase (Original)                              │
+│  Location: hgb_temp/NC/data/Freebase/                                       │
+│  Files: node.dat, link.dat, label.dat, label.dat.test                       │
+│  Stats: 180K+ nodes, 8 node types, 36 edge types, 8 classes                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                     │
+                                     ▼
+                        convert_freebase_book.py
+                                     │
+        ┌────────────────────────────┼────────────────────────────┐
+        ▼                            ▼                            ▼
+┌───────────────────┐  ┌─────────────────────────┐  ┌─────────────────────────┐
+│ [1] Load nodes    │  │ [2] Filter classes      │  │ [3] Filter books        │
+│                   │  │                         │  │                         │
+│ node.dat →        │  │ Keep top 3 classes:     │  │ TF-IDF from book names  │
+│ 180K+ nodes       │  │ 1→0, 2→1, 4→2           │  │ Remove books w/o features│
+│ 8 node types      │  │ ~5K labeled books       │  │ Reduce 2000→1256 dim    │
+└───────────────────┘  └─────────────────────────┘  └─────────────────────────┘
+        │                            │                            │
+        └────────────────────────────┼────────────────────────────┘
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [4] Load edges & find connected nodes                                       │
+│     Keep only: PEOPLE → BOOK (edge 14), BOOK → ORG (edge 4)                 │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                     │
+                                     ▼
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ [5] Create unified node mapping: [BOOK: 0-4782] [PEOPLE] [ORG: ...-15704]   │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                     │
+        ┌────────────────────────────┼────────────────────────────┐
+        ▼                            ▼                            ▼
+┌───────────────────┐  ┌─────────────────────────┐  ┌─────────────────────────┐
+│ [6] Edge matrices │  │ [7] Node features       │  │ [8] Labels              │
+│ 4 types:          │  │ BOOK: TF-IDF (1256-dim) │  │ 2:1 train:val split     │
+│ BP, PB, BO, OB    │  │ PEOPLE/ORG: avg of books│  │ 970 / 485 / 3,328       │
+└───────────────────┘  └─────────────────────────┘  └─────────────────────────┘
+                                     │
+                                     ▼
+                          data/FREEBASE_BOOK/
+                   edges.pkl, node_features.pkl, labels.pkl
 ```
 
 ## Dataset Statistics
@@ -67,7 +115,7 @@ data/
     └── labels.pkl         # [train, val, test] arrays
 
 extension/
-├── convert_freebase_book_v3.py  # Conversion script (trimmed version)
+├── convert_freebase_book.py  # Conversion script (IMDB-like)
 └── README.md
 ```
 
