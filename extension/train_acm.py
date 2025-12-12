@@ -1,7 +1,7 @@
 import itertools
 import subprocess
 # base_cmd = [
-#     "python", "Graph_Transformer_Networks/prev_GTN/main.py",
+#     "python", "../prev_GTN/main.py",
 #     "--data_path","/workspace/data",
 #     "--output_path","/workspace/Graph_Transformer_Networks/output",
 #     "--dataset", "ACM",
@@ -22,7 +22,7 @@ import subprocess
 
 
 base_cmd = [
-    "python", "Graph_Transformer_Networks/prev_GTN/main.py",
+    "python", "../prev_GTN/main.py",
     "--data_path","/workspace/data",
     "--output_path","/workspace/Graph_Transformer_Networks/output",
     "--dataset", "ACM",
@@ -42,7 +42,7 @@ for ch in chn:
 
 
 # base_cmd = [
-#     "python", "Graph_Transformer_Networks/prev_GTN/main.py",
+#     "python", "../prev_GTN/main.py",
 #     "--data_path","/workspace/data",
 #     "--output_path","/workspace/Graph_Transformer_Networks/output",
 #     "--dataset", "ACM",
