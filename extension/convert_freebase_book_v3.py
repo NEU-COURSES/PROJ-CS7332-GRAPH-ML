@@ -6,7 +6,7 @@ Key changes from v2:
 2. Filter books to only those with labels in top 3 classes
 3. Reduce feature dimension from 2000 to 1256 (top features by variance)
 4. Remove disconnected PEOPLE/ORG nodes
-5. Output to data/FREEBASE_V3 (matching IMDB-like structure)
+5. Output to data/FREEBASE_BOOK (matching IMDB-like structure)
 
 Target statistics (similar to IMDB):
 - Total nodes: ~12,000-15,000
@@ -452,7 +452,7 @@ def save_gtn_format(edges, features, train_labels, test_labels, output_path):
 def main():
     # Source from HGB Freebase (same as v2)
     hgb_path = '../hgb_temp/NC/data/Freebase'
-    output_path = '../data/FREEBASE_V3'
+    output_path = '../data/FREEBASE_BOOK'
 
     print("=" * 70)
     print("Converting Freebase to BOOK-centric subgraph - TRIMMED (v3)")
@@ -521,7 +521,7 @@ def main():
     print("SUMMARY - Comparison with IMDB")
     print("=" * 70)
     total_labeled = len(train_labels) * 2 // 3 + len(train_labels) // 3 + len(test_labels)
-    print(f"{'':25} {'FREEBASE_V3':>15} {'IMDB':>10}")
+    print(f"{'':25} {'FREEBASE_BOOK':>15} {'IMDB':>10}")
     print(f"{'Total nodes':25} {node_counts['TOTAL']:>15,} {12772:>10,}")
     print(f"{'Target nodes':25} {node_counts['BOOK']:>15,} {4658:>10,}")
     print(f"{'Edge types':25} {len(edges):>15} {4:>10}")
